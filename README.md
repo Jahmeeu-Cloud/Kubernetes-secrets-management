@@ -113,7 +113,8 @@ The architecture uses Kubernetes ServiceAccount authentication to establish work
 
 flowchart TD
 
-    A[Platform Engineer] --> B[Minikube Cluster]
+    A --> A[Platform Engineer]
+    B-->  B[Minikube Cluster]
     B --> C[Vault Server]
     B --> D[Vault Agent Injector]
     B --> E[Application Pod]
