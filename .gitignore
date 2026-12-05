@@ -1,0 +1,30 @@
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Vault credentials and tokens
+.vault-token
+vault-token
+*.token
+
+# Logs and temporary files
+*.log
+*.tmp
+/tmp/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*

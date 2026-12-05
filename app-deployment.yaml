@@ -1,0 +1,68 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vault-demo-app
+  namespace: default
+  labels:
+    app: vault-demo-app
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: vault-demo-app
+
+  template:
+    metadata:
+      labels:
+        app: vault-demo-app
+
+      annotations:
+        # Enable Vault Agent Injector.
+        vault.hashicorp.com/agent-inject: "true"
+
+        # Vault Kubernetes authentication role.
+        vault.hashicorp.com/role: "app"
+
+        # Secret to retrieve from Vault.
+        vault.hashicorp.com/agent-inject-secret-database.txt: "secret/data/app/database"
+
+        # Format the injected secret as KEY=VALUE.
+        vault.hashicorp.com/agent-inject-template-database.txt: |
+          {{- with secret "secret/data/app/database" -}}
+          USERNAME={{ .Data.data.username }}
+          PASSWORD={{ .Data.data.password }}
+          {{- end }}
+
+    spec:
+      serviceAccountName: app-sa
+
+      containers:
+        - name: app
+          image: busybox:1.36.1
+          imagePullPolicy: IfNotPresent
+
+          command:
+            - /bin/sh
+            - -c
+            - |
+              echo "Vault demo application started"
+
+              while true; do
+                if [ -s /vault/secrets/database.txt ]; then
+                  echo "Vault database credentials are available"
+                else
+                  echo "Waiting for Vault database credentials"
+                fi
+
+                sleep 15
+              done
+
+          resources:
+            requests:
+              cpu: 50m
+              memory: 32Mi
+            limits:
+              cpu: 100m
+              memory: 64Mi

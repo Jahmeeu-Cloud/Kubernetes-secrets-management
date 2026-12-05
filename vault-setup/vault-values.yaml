@@ -1,0 +1,59 @@
+# HashiCorp Vault Helm configuration
+# Environment: Local Kubernetes (Minikube)
+# Mode: Development only
+
+global:
+  enabled: true
+  tlsDisable: true
+
+# Vault Agent Injector
+injector:
+  enabled: true
+  replicas: 1
+
+  resources:
+    requests:
+      cpu: 100m
+      memory: 64Mi
+    limits:
+      cpu: 250m
+      memory: 128Mi
+
+  agentDefaults:
+    cpuRequest: "100m"
+    cpuLimit: "250m"
+    memRequest: "64Mi"
+    memLimit: "128Mi"
+    template: "map"
+    templateConfig:
+      exitOnRetryFailure: true
+      staticSecretRenderInterval: "30s"
+
+# Vault Server
+server:
+  enabled: true
+
+  # Development mode uses in-memory storage.
+  dev:
+    enabled: true
+    devRootToken: "root"
+
+  # Disable standalone and HA modes.
+  standalone:
+    enabled: false
+
+  ha:
+    enabled: false
+
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+# Vault Web UI
+ui:
+  enabled: true
+  serviceType: ClusterIP
