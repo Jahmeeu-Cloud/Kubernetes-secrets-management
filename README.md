@@ -109,35 +109,6 @@ This project uses HashiCorp Vault to demonstrate that approach.
 
 The architecture uses Kubernetes ServiceAccount authentication to establish workload identity. Vault then authorizes access through a role and policy.
 
-```mermaid
-
-flowchart TD
-
-    A --> A[Platform Engineer]
-    B-->  B[Minikube Cluster]
-    B --> C[Vault Server]
-    B --> D[Vault Agent Injector]
-    B --> E[Application Pod]
-
-    C --> F[KV v2 Secret Storage]
-    C --> G[Kubernetes Auth Method]
-    C --> H[Vault Policies and Roles]
-    C --> I[Audit Device]
-
-    E --> J[app-sa ServiceAccount]
-    J --> K[JWT ServiceAccount Token]
-    K --> G
-
-    G --> H
-    H --> F
-
-    D --> E
-    E --> L[Vault Agent Sidecar]
-    L --> M[/vault/secrets/database.txt]
-    M --> N[Application Container]
-
-```
-
 ### Architecture components
 
 **Vault Server**
